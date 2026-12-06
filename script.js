@@ -8,6 +8,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
   year.textContent = new Date().getFullYear();
 
+  // Add the additional public repositories to the portfolio projects section.
+  const projectList = document.querySelector('.project-list');
+  const additionalProjects = [
+    { name: 'minor-project', description: 'Medical appointment and prescription application', languages: 'Java', url: 'https://github.com/ranbirdevstack/minor-project/tree/main/medicalappointmentandprescription' },
+    { name: 'pitch-forge', description: 'Pitch creation and presentation project', languages: 'JavaScript · CSS · HTML', url: 'https://github.com/ranbirdevstack/pitch-forge' },
+    { name: 'spentwise', description: 'Personal finance and spending project', languages: 'JavaScript · CSS · HTML', url: 'https://github.com/ranbirdevstack/spentwise' },
+    { name: 'Spider-it', description: 'Web project built with frontend technologies', languages: 'CSS · HTML · JavaScript', url: 'https://github.com/ranbirdevstack/Spider-it' },
+    { name: 'Greenwood-website', description: 'Website project', languages: 'HTML · JavaScript', url: 'https://github.com/ranbirdevstack/Greenwood-website' }
+  ];
+
+  if (projectList) {
+    additionalProjects.forEach((project, index) => {
+      const card = document.createElement('a');
+      card.className = 'project-card reveal';
+      card.href = project.url;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.setAttribute('aria-label', `View ${project.name} on GitHub`);
+
+      const preview = document.createElement('div');
+      preview.className = 'project-preview';
+      preview.style.cssText = 'min-height:220px;background:linear-gradient(135deg,#171923,#32266b);color:white;font-family:monospace;font-size:clamp(20px,3vw,34px);font-weight:700;letter-spacing:-1px;padding:24px;text-align:center;';
+      preview.textContent = `&lt; ${project.name} /&gt;`;
+
+      const info = document.createElement('div');
+      info.className = 'project-info';
+      const number = document.createElement('div');
+      number.className = 'project-index';
+      number.textContent = String(index + 3).padStart(2, '0');
+      const details = document.createElement('div');
+      const description = document.createElement('p');
+      description.textContent = project.description;
+      const title = document.createElement('h3');
+      title.textContent = project.name;
+      const tags = document.createElement('div');
+      tags.className = 'tags';
+      project.languages.split(' · ').forEach(language => {
+        const tag = document.createElement('span');
+        tag.textContent = language;
+        tags.append(tag);
+      });
+      details.append(description, title, tags);
+      const arrow = document.createElement('span');
+      arrow.className = 'project-arrow';
+      arrow.textContent = '↗';
+      info.append(number, details, arrow);
+      card.append(preview, info);
+      projectList.append(card);
+
+      // Newly inserted cards must be made visible by the reveal animation.
+      requestAnimationFrame(() => card.classList.add('visible'));
+    });
+  }
+
   menuToggle.addEventListener('click', () => {
     const isOpen = navMenu.classList.toggle('open');
     menuToggle.classList.toggle('active', isOpen);
@@ -56,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.querySelector('.navbar');
   window.addEventListener('scroll', () => {
     navbar.style.boxShadow = window.scrollY > 30
-      ? '0 12px 45px rgba(23,28,43,.12)' 
+      ? '0 12px 45px rgba(23,28,43,.12)'
       : '0 10px 40px rgba(23,28,43,.08)';
   }, { passive: true });
 });
