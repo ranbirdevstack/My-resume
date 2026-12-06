@@ -7,14 +7,54 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastTopic = null;
 
   const repositories = [
-    { name: 'minor-project', languages: 'Java', href: 'https://github.com/ranbirdevstack/minor-project/tree/main/medicalappointmentandprescription' },
-    { name: 'Swasthyasetu', languages: 'JavaScript · CSS', href: 'https://github.com/ranbirdevstack/Swasthyasetu' },
-    { name: 'WorldExplorer', languages: 'JavaScript · EJS · CSS', href: 'https://github.com/ranbirdevstack/WorldExplorer' },
-    { name: 'My-resume', languages: 'JavaScript · HTML', href: 'https://github.com/ranbirdevstack/My-resume' },
-    { name: 'pitch-forge', languages: 'CSS · JavaScript · HTML', href: 'https://github.com/ranbirdevstack/pitch-forge' },
-    { name: 'spentwise', languages: 'JavaScript · CSS · HTML', href: 'https://github.com/ranbirdevstack/spentwise' },
-    { name: 'Spider-it', languages: 'CSS · HTML · JavaScript', href: 'https://github.com/ranbirdevstack/Spider-it' },
-    { name: 'Greenwood-website', languages: 'HTML · JavaScript', href: 'https://github.com/ranbirdevstack/Greenwood-website' }
+    {
+      name: 'minor-project',
+      languages: 'Java',
+      description: 'A Java-based medical appointment and prescription application. The project includes appointment scheduling and prescription management workflows.',
+      href: 'https://github.com/ranbirdevstack/minor-project/tree/main/medicalappointmentandprescription'
+    },
+    {
+      name: 'Swasthyasetu',
+      languages: 'JavaScript · CSS',
+      description: 'A rural healthcare connected-care platform focused on patient journeys, medicine and facility visibility, frontline worker support, referrals, and follow-ups.',
+      href: 'https://github.com/ranbirdevstack/Swasthyasetu'
+    },
+    {
+      name: 'WorldExplorer',
+      languages: 'JavaScript · EJS · CSS',
+      description: 'A full-stack travel listing platform with more than 32 destinations, CRUD operations, authentication, role-based access, REST APIs, and a responsive interface.',
+      href: 'https://github.com/ranbirdevstack/WorldExplorer'
+    },
+    {
+      name: 'My-resume',
+      languages: 'JavaScript · HTML',
+      description: 'Ranbir’s personal portfolio and resume website, featuring projects, skills, experience, education, achievements, contact details, and an interactive chatbot.',
+      href: 'https://github.com/ranbirdevstack/My-resume'
+    },
+    {
+      name: 'pitch-forge',
+      languages: 'CSS · JavaScript · HTML',
+      description: 'A startup pitching and idea presentation web project designed to help present, organize, and showcase pitch content through a polished interface.',
+      href: 'https://github.com/ranbirdevstack/pitch-forge'
+    },
+    {
+      name: 'spentwise',
+      languages: 'JavaScript · CSS · HTML',
+      description: 'A personal expense tracking web application for recording and reviewing spending, with an interactive and responsive browser interface.',
+      href: 'https://github.com/ranbirdevstack/spentwise'
+    },
+    {
+      name: 'Spider-it',
+      languages: 'CSS · HTML · JavaScript',
+      description: 'A responsive web interface project built with HTML, CSS, and JavaScript. It demonstrates layout, navigation, styling, and interactive frontend behavior.',
+      href: 'https://github.com/ranbirdevstack/Spider-it'
+    },
+    {
+      name: 'Greenwood-website',
+      languages: 'HTML · JavaScript',
+      description: 'A Greenwood website project built with HTML and JavaScript, including an externally hosted deployed web experience.',
+      href: 'https://github.com/ranbirdevstack/Greenwood-website'
+    }
   ];
 
   const repositoryPattern = /\b(repo|repos|repositories|repository|github)\b/i;
@@ -25,13 +65,12 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     projects: {
       patterns: [/\b(projects?|portfolio|work)\b/i],
-      text: 'Ranbir’s featured projects are World Explorer, a full-stack travel listing platform with 32+ destination listings, and SwasthyaSetu, a connected rural healthcare platform. He has additional projects on GitHub as well.',
+      text: 'Ranbir’s featured projects are World Explorer and SwasthyaSetu. World Explorer is a full-stack travel listing platform with 32+ destinations. SwasthyaSetu is a rural healthcare connected-care platform. He also has several smaller web and Java projects on GitHub.',
       links: [
         { label: 'World Explorer demo', href: 'https://wanderlust-trsr.onrender.com/listing' },
         { label: 'WorldExplorer GitHub', href: 'https://github.com/ranbirdevstack/WorldExplorer' },
         { label: 'SwasthyaSetu demo', href: 'https://swasthyasetu-5e8i.vercel.app/' },
-        { label: 'Swasthyasetu GitHub', href: 'https://github.com/ranbirdevstack/Swasthyasetu' },
-        { label: 'See all listed repositories', href: 'https://github.com/ranbirdevstack?tab=repositories' }
+        { label: 'Swasthyasetu GitHub', href: 'https://github.com/ranbirdevstack/Swasthyasetu' }
       ]
     },
     swasthyasetu: {
@@ -50,9 +89,54 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: 'View its GitHub repository', href: 'https://github.com/ranbirdevstack/WorldExplorer' }
       ]
     },
+    minorProject: {
+      patterns: [/minor[- ]?project|medical appointment|prescription/i],
+      text: 'minor-project is a Java application for medical appointment and prescription workflows. It demonstrates backend-oriented logic for scheduling appointments and managing prescriptions.' ,
+      links: [{ label: 'Open minor-project', href: 'https://github.com/ranbirdevstack/minor-project/tree/main/medicalappointmentandprescription' }]
+    },
+    spentwise: {
+      patterns: [/spentwise|expense tracker|expense tracking|spending/i],
+      text: 'spentwise is a personal expense tracking web application built with JavaScript, HTML, and CSS. It provides an interface for recording and reviewing spending.',
+      links: [
+        { label: 'Visit spentwise', href: 'https://spentwise-five.vercel.app' },
+        { label: 'Open spentwise GitHub', href: 'https://github.com/ranbirdevstack/spentwise' }
+      ]
+    },
+    pitchForge: {
+      patterns: [/pitch[- ]?forge|startup pitch|pitch presentation/i],
+      text: 'pitch-forge is a startup pitch presentation web project built with HTML, CSS, and JavaScript. It provides a polished interface for presenting and organizing pitch content.',
+      links: [
+        { label: 'Visit pitch-forge', href: 'https://pitch-forge-oudo.vercel.app' },
+        { label: 'Open pitch-forge GitHub', href: 'https://github.com/ranbirdevstack/pitch-forge' }
+      ]
+    },
+    spiderIt: {
+      patterns: [/spider[- ]?it/i],
+      text: 'Spider-it is a responsive frontend project built with HTML, CSS, and JavaScript. It demonstrates web layout, navigation, styling, and interactive behavior.',
+      links: [
+        { label: 'Visit Spider-it', href: 'https://spider-it.vercel.app' },
+        { label: 'Open Spider-it GitHub', href: 'https://github.com/ranbirdevstack/Spider-it' }
+      ]
+    },
+    greenwood: {
+      patterns: [/greenwood|greenwood website/i],
+      text: 'Greenwood-website is a web project built with HTML and JavaScript. It is deployed through a Google Apps Script web application endpoint.',
+      links: [
+        { label: 'Visit Greenwood-website', href: 'https://script.google.com/macros/s/AKfycbx6lQwxIX_kPOxlZPecyVHrqRlwa_eJft0VsQIDmCY/dev' },
+        { label: 'Open Greenwood GitHub', href: 'https://github.com/ranbirdevstack/Greenwood-website' }
+      ]
+    },
+    resume: {
+      patterns: [/my[- ]?resume|portfolio website|ranbir portfolio/i],
+      text: 'My-resume is Ranbir’s personal portfolio website, built with HTML, CSS, and JavaScript. It includes an interactive chatbot, project information, skills, experience, education, achievements, and contact links.',
+      links: [
+        { label: 'Visit portfolio', href: 'https://ranbirdevstack.github.io/My-resume/' },
+        { label: 'Open portfolio GitHub', href: 'https://github.com/ranbirdevstack/My-resume' }
+      ]
+    },
     skills: {
       patterns: [/\b(skill|skills|technology|technologies|tech stack|language|tools)\b/i],
-      text: 'Ranbir works with Java, C, JavaScript, HTML, CSS, Bootstrap, React, Node.js, Express, MongoDB, and MySQL. He also uses Git, GitHub, and VS Code.'
+      text: 'Ranbir works with Java, C, JavaScript, HTML, CSS, Bootstrap, React, Node.js, Express, MongoDB, and MySQL. He also uses Git, GitHub, EJS, and VS Code.'
     },
     experience: {
       patterns: [/experience|intern|ibm|career|acceso|lastbencher/i],
@@ -134,22 +218,36 @@ document.addEventListener('DOMContentLoaded', () => {
       history.push({ text, sender, links, at: Date.now() });
       try {
         sessionStorage.setItem(historyKey, JSON.stringify(history.slice(-30)));
-      } catch {
-        // Chat remains functional if browser storage is unavailable.
-      }
+      } catch {}
     }
   }
 
   function repositoryReply(question) {
     lastTopic = 'repositories';
+    const lowerQuestion = question.toLowerCase();
+
     if (/\b(how many|count|number|total)\b/i.test(question)) {
       return {
-        text: `The portfolio currently includes ${repositories.length} listed public repositories. This saved list does not make a live GitHub API request.`,
+        text: `Ranbir has ${repositories.length} listed public repositories in the portfolio data.`,
         links: [{ label: 'Open all repositories on GitHub', href: 'https://github.com/ranbirdevstack?tab=repositories' }]
       };
     }
+
+    const matchedRepository = repositories.find(repo =>
+      lowerQuestion.includes(repo.name.toLowerCase()) ||
+      (repo.name === 'Swasthyasetu' && /swasthya|health/.test(lowerQuestion)) ||
+      (repo.name === 'WorldExplorer' && /world explorer|wanderlust|travel/.test(lowerQuestion))
+    );
+
+    if (matchedRepository) {
+      return {
+        text: `${matchedRepository.name}\n\n${matchedRepository.description}\n\nLanguages and technologies: ${matchedRepository.languages}.`,
+        links: [{ label: `Open ${matchedRepository.name} on GitHub`, href: matchedRepository.href }]
+      };
+    }
+
     return {
-      text: `Here are ${repositories.length} repositories and their languages, based on the saved portfolio data:\n${repositories.map((repo, index) => `${index + 1}. ${repo.name} — ${repo.languages}`).join('\n')}`,
+      text: `Here are ${repositories.length} repository details:\n${repositories.map((repo, index) => `${index + 1}. ${repo.name} — ${repo.description}`).join('\n')}`,
       links: repositories.map(repo => ({ label: repo.name, href: repo.href }))
     };
   }
@@ -169,20 +267,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const isFollowUp = followUpPatterns.some(pattern => pattern.test(question.trim()));
-    if (isFollowUp && lastTopic && lastTopic === 'repositories') {
-      return repositoryReply('list repositories');
-    }
+    if (isFollowUp && lastTopic && lastTopic === 'repositories') return repositoryReply('list repositories');
     if (isFollowUp && lastTopic && topics[lastTopic]) {
       const topic = topics[lastTopic];
       return { text: topic.text, links: topic.links || [] };
     }
 
-    if (/\b(thanks|thank you|thx)\b/i.test(question)) {
-      return { text: 'You’re welcome! Want to know about projects, skills, experience, education, or contact details?' };
-    }
-    if (/\b(bye|goodbye|see you)\b/i.test(question)) {
-      return { text: 'Thanks for stopping by! You can email Ranbir at ranbirpratapsinghbhatia@gmail.com.' };
-    }
+    if (/\b(thanks|thank you|thx)\b/i.test(question)) return { text: 'You’re welcome! Want to know about a project, skills, experience, education, or GitHub repositories?' };
+    if (/\b(bye|goodbye|see you)\b/i.test(question)) return { text: 'Thanks for stopping by! You can email Ranbir at ranbirpratapsinghbhatia@gmail.com.' };
+
     return { text: 'I don’t have a predefined answer for that yet. Try asking about projects, GitHub repositories, skills, work experience, education, achievements, or contact details.' };
   }
 
@@ -194,6 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
     typing.innerHTML = '<div class="message-avatar">R</div><div class="bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
     messages.append(typing);
     messages.scrollTop = messages.scrollHeight;
+
     window.setTimeout(() => {
       typing.remove();
       const answer = createReply(question);
