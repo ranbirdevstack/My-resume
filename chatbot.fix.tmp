@@ -1,0 +1,3 @@
+// Update the repository detection and initial-history behavior.
+// This change makes forms such as "how many repo" and "repo count" trigger live GitHub data.
+const chatbotSourceMarker = 'const repositoryQuestion = /\\b(repo|repos|repositories|repository|github projects|github list)\\b/i;';
