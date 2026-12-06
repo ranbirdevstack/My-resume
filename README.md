@@ -1,23 +1,23 @@
-# Personal Portfolio & Digital Resume
+# Ranbir Pratap Singh Bhatia — Portfolio
 
-A clean, responsive, and interactive digital resume website showcasing my professional summary, technical skill sets, software projects, internships, and educational background. Built entirely with semantic HTML5, modern CSS3 variables, and vanilla JavaScript.
+A modern, responsive, and animated personal portfolio website for Ranbir Pratap Singh Bhatia.
 
-🌐 **Live Demo:** [https://my-resume-blue-omega.vercel.app/](https://my-resume-blue-omega.vercel.app/)
+## Live Portfolio
 
----
+https://ranbirdevstack.github.io/My-resume/
 
-## 🚀 Features
+## Highlights
 
-- **Responsive Design:** Completely optimized for mobile, tablet, and desktop views.
-- **Fixed Navigation Bar:** Smooth scroll anchors allow instant jumping between resume sections (`#summary`, `#skills`, `#projects`, etc.).
-- **Dynamic Dark/Light Mode:** Toggleable theme layout that respects and saves user preferences via `localStorage`.
-- **Modern UI/UX:** Built using custom CSS variables, sticky blurring transitions, and semantic layout tags.
+- Modern editorial design
+- Responsive navigation
+- Scroll reveal animations
+- Interactive 3D-style hero card
+- Featured project showcases
+- Education and internship timeline
+- Mobile menu and reduced-motion support
 
----
+## Built With
 
-## 🛠️ Tech Stack
-
-- **Frontend Structure:** HTML5
-- **Styling:** CSS3 (Flexbox, CSS Custom Properties, Media Queries)
-- **Interactivity:** JavaScript (ES6+, DOM Manipulation, LocalStorage API)
-
+- HTML5
+- CSS3
+- Vanilla JavaScript
