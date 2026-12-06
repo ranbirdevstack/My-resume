@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const messages = document.getElementById('messages');
   const suggestions = document.querySelectorAll('.suggestions button');
   const historyKey = 'ranbir-portfolio-chat-v1';
+  const repoCacheKey = 'ranbir-public-repos-cache-v1';
+  const githubUsername = 'ranbirdevstack';
   let lastTopic = null;
 
   const topics = {
@@ -43,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
       text: "Ranbir secured 3rd rank in the Internal Hackathon 2026 and has developed and deployed full-stack web applications. He also completed the IBM Web & Mobile Development Virtual Internship."
     },
     contact: {
-      patterns: [/contact|email|hire|reach|talk|linkedin|github/i],
+      patterns: [/contact|email|hire|reach|talk|linkedin/i],
       text: "You can reach Ranbir by email, connect on LinkedIn, or explore his GitHub profile.",
       links: [{ label: 'Send an email', href: 'mailto:ranbirpratapsinghbhatia@gmail.com' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ranbir-pratap-singh-bhatia-698a29319/' }, { label: 'GitHub', href: 'https://github.com/ranbirdevstack' }]
     },
@@ -53,11 +55,12 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     help: {
       patterns: [/\b(help|options|what can you|what can i ask|topics)\b/i],
-      text: "Ask me about Ranbir’s background, projects (World Explorer or SwasthyaSetu), skills, internship, education, achievements, or contact details. You can also say ‘tell me more’ after a topic for extra detail."
+      text: "Ask me about Ranbir’s background, featured projects, GitHub repositories, skills, internship, education, achievements, or contact details. You can also say ‘tell me more’ after a topic for extra detail."
     }
   };
 
   const followUpPatterns = [/\b(tell me more|more details|more about it|go on|continue|elaborate|explain more)\b/i, /^(and\s+)?(what about|more|details|link|demo|source code)\??$/i];
+  const repositoryQuestion = /\b(repo|repos|repositories|repository|github projects|github list)\b/i;
 
   function safeLoadHistory() {
     try {
@@ -116,11 +119,66 @@ document.addEventListener('DOMContentLoaded', () => {
     safeLoadHistory().forEach(item => addMessage(item.text, item.sender, item.links || [], false));
   }
 
+  async function fetchPublicRepos() {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(repoCacheKey) || 'null');
+      if (cached && Date.now() - cached.savedAt < 5 * 60 * 1000 && Array.isArray(cached.repos)) {
+        return cached.repos;
+      }
+    } catch {
+      // Ignore unavailable or malformed cache and fetch fresh public data.
+    }
+
+    const repos = [];
+    for (let page = 1; page <= 10; page += 1) {
+      const url = `https://api.github.com/users/${encodeURIComponent(githubUsername)}/repos?type=owner&sort=updated&per_page=100&page=${page}`;
+      const response = await fetch(url, {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!response.ok) {
+        throw new Error(response.status === 403 || response.status === 429 ? 'GitHub rate limit reached' : `GitHub returned ${response.status}`);
+      }
+      const pageRepos = await response.json();
+      if (!Array.isArray(pageRepos)) throw new Error('Unexpected GitHub response');
+      repos.push(...pageRepos);
+      if (pageRepos.length < 100) break;
+    }
+
+    try {
+      sessionStorage.setItem(repoCacheKey, JSON.stringify({ repos, savedAt: Date.now() }));
+    } catch {
+      // Fresh GitHub data can still be used if browser storage is unavailable.
+    }
+    return repos;
+  }
+
+  async function repositoryReply() {
+    try {
+      const repos = await fetchPublicRepos();
+      const repoNames = repos.map(repo => repo.name).sort((a, b) => a.localeCompare(b));
+      lastTopic = 'githubRepos';
+      if (repoNames.length === 0) {
+        return { text: `GitHub returned no public repositories for ${githubUsername}. You can check the profile directly.`, links: [{ label: 'Open GitHub profile', href: `https://github.com/${githubUsername}?tab=repositories` }] };
+      }
+      return {
+        text: `GitHub currently lists ${repoNames.length} public repositories for ${githubUsername}:\n\n${repoNames.map((name, index) => `${index + 1}. ${name}`).join('\n')}\n\nThis list is fetched from GitHub and cached in this browser for up to 5 minutes.`,
+        links: [{ label: 'Open all repositories on GitHub', href: `https://github.com/${githubUsername}?tab=repositories` }]
+      };
+    } catch (error) {
+      return {
+        text: `I couldn’t load the live repository list right now (${error.message}). Please try again in a little while, or open Ranbir’s GitHub profile directly.`,
+        links: [{ label: 'Open GitHub profile', href: `https://github.com/${githubUsername}?tab=repositories` }]
+      };
+    }
+  }
+
   function findTopic(question) {
     return Object.entries(topics).find(([, topic]) => topic.patterns.some(pattern => pattern.test(question)));
   }
 
-  function createReply(question) {
+  async function createReply(question) {
+    if (repositoryQuestion.test(question)) return repositoryReply();
+
     const found = findTopic(question);
     if (found) {
       const [topicKey, topic] = found;
@@ -145,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/\b(bye|goodbye|see you)\b/i.test(question)) {
       return { text: 'Thanks for stopping by! You can email Ranbir at ranbirpratapsinghbhatia@gmail.com whenever you like.' };
     }
-    return { text: "I don’t have a predefined answer for that yet. Try asking about Ranbir’s projects, skills, internship, education, achievements, or contact details. You can also email him at ranbirpratapsinghbhatia@gmail.com." };
+    return { text: "I don’t have a predefined answer for that yet. Try asking about Ranbir’s projects, GitHub repos, skills, internship, education, achievements, or contact details. You can also email him at ranbirpratapsinghbhatia@gmail.com." };
   }
 
   function replyTo(question) {
@@ -156,11 +214,11 @@ document.addEventListener('DOMContentLoaded', () => {
     typing.innerHTML = '<div class="message-avatar">R</div><div class="bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
     messages.append(typing);
     messages.scrollTop = messages.scrollHeight;
-    window.setTimeout(() => {
+    window.setTimeout(async () => {
       typing.remove();
-      const answer = createReply(question);
+      const answer = await createReply(question);
       addMessage(answer.text, 'bot', answer.links || []);
-    }, 450);
+    }, 350);
   }
 
   renderSavedHistory();
