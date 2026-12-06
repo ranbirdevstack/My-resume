@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ask the portfolio bot about Ranbir's skills, projects, experience, and contact details.">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>Let’s Talk | Ranbir Pratap Singh Bhatia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+  <header class="chat-nav"><a class="brand" href="index.html" aria-label="Back to Ranbir's portfolio">R<span>.</span><span class="brand-name">Ranbir’s portfolio</span></a><a class="back-link" href="index.html">← Back to portfolio</a></header>
+  <main class="chat-layout">
+    <section class="intro"><p class="eyebrow">Let’s talk</p><h1>Curious about<br><span>my work?</span></h1><p>Ask my portfolio assistant about my projects, skills, experience, or how to get in touch.</p><a class="email-link" href="mailto:ranbirpratapsinghbhatia@gmail.com"><span aria-hidden="true">✉</span> ranbirpratapsinghbhatia@gmail.com</a><div class="bot-note"><span class="online-dot"></span> Portfolio bot · Instant replies · No AI API required</div></section>
+    <section class="chat-panel" aria-label="Portfolio chat">
+      <div class="chat-header"><div class="avatar">R<span>.</span></div><div><strong>Ranbir’s portfolio bot</strong><span><i></i> Online to answer questions</span></div><a class="header-email" href="mailto:ranbirpratapsinghbhatia@gmail.com" aria-label="Email Ranbir">✉</a></div>
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <div class="message bot-message"><div class="message-avatar">R</div><div class="bubble"><p>Hey! 👋 I can help you learn about Ranbir’s background, skills, projects, and experience. What would you like to know?</p><time>Just now</time></div></div>
+      </div>
+      <div class="suggestions" aria-label="Suggested questions"><button type="button" data-question="Tell me about your projects">Projects</button><button type="button" data-question="What are your skills?">Skills</button><button type="button" data-question="Tell me about your experience">Experience</button><button type="button" data-question="How can I contact you?">Contact</button></div>
+      <form class="chat-form" id="chat-form"><label class="sr-only" for="chat-input">Type your question</label><input id="chat-input" name="message" type="text" placeholder="Ask me something…" autocomplete="off" maxlength="400" required><button type="submit" aria-label="Send message"><span>Send</span><b>↑</b></button></form>
+      <p class="chat-disclaimer">This is a demo bot with predefined answers. For a direct conversation, email Ranbir.</p>
+    </section>
+  </main>
+  <script src="chat.js"></script>
+</body>
+</html>
